@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>O'chirish Tasdiq</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'home' %}">Do'kon</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card border-danger">
+                    <div class="card-header bg-danger text-white">
+                        <h4 class="mb-0">⚠️ O'chirish Tasdiq</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-danger">
+                            <h5>DIQQAT!</h5>
+                            <p class="mb-2">Siz rostdan ham quyidagi {{ object_type }}ni o'chirmoqchimisiz?</p>
+                            <h6 class="mt-3">"<strong>{{ object }}</strong>"</h6>
+                        </div>
+
+                        <p class="text-muted">
+                            <small>Bu amalni qaytarib bo'lmaydi! Ma'lumot butunlay o'chib ketadi.</small>
+                        </p>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="d-flex gap-2 mt-4">
+                                <button type="submit" class="btn btn-danger flex-fill">
+                                    ✅ Ha, O'chirish
+                                </button>
+                                <a href="{% url 'home' %}" class="btn btn-secondary flex-fill">
+                                    ❌ Bekor Qilish
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
